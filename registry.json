@@ -136,14 +136,14 @@
         "url": "https://github.com/Novyse"
       },
       "description": "Word guessing game",
-      "version": "0.1.1",
-      "tag": "nordle@0.1.1",
+      "version": "0.1.2",
+      "tag": "nordle@0.1.2",
       "icon": "plugins/nordle/store/icon.png",
       "banner": "plugins/nordle/store/banner.png",
       "entry": "plugins/nordle/dist/index.html",
       "bundle": "nordle-bundle.zip",
-      "sha256": "31ca35e852322314ecc7dbf7dc32550182896c3960ad5dcdb2022d6f26fb6ff0",
-      "sizeBytes": 10204924,
+      "sha256": "6a64c9fa1b5b74a533433f669c622b4574d21e63c52121d5f44d98f5678c0295",
+      "sizeBytes": 10204979,
       "capabilities": [
         "fullscreen"
       ],
