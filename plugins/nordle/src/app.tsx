@@ -406,6 +406,8 @@ export function App() {
       if (e.key === 'Enter') handleKey('ENTER');
       else if (e.key === 'Backspace') handleKey('⌫');
       else if (e.key.length === 1) handleKey(e.key.toLowerCase());
+      else return;
+      e.preventDefault();
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
