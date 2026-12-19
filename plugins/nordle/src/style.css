@@ -373,6 +373,16 @@ body {
   cursor: pointer;
 }
 
+.final-word {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 4px 0 10px;
+}
+
 .button-primary {
   width: 100%;
   padding: 10px;

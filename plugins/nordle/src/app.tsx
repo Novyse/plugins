@@ -79,6 +79,15 @@ export function App() {
   const messages = useMemo(() => messagesFor(locale), [locale]);
   const activeMeta = useMemo(() => getLanguageMeta(lang), [lang]);
 
+  // Open the round-end modal for every participant when the round ends
+  useEffect(() => {
+    if (status === 'won' || status === 'lost') {
+      const timer = setTimeout(() => setStatsOpen(true), 600);
+      return () => clearTimeout(timer);
+    }
+    setStatsOpen(false);
+  }, [status]);
+
   // Load words dynamically on demand when language or word length changes
   useEffect(() => {
     let cancelled = false;
@@ -372,18 +381,6 @@ export function App() {
           status: nextStatus,
           history: nextHistory,
         });
-
-        if (won) {
-          setTimeout(() => {
-            notify(targetWord.toUpperCase(), 3500);
-            setStatsOpen(true);
-          }, 600);
-        } else if (lost) {
-          setTimeout(() => {
-            notify(targetWord.toUpperCase(), 4500);
-            setStatsOpen(true);
-          }, 600);
-        }
         return;
       }
 
@@ -445,6 +442,12 @@ export function App() {
   const sortedHistory = useMemo(() => {
     return [...history].sort((a, b) => b.round - a.round);
   }, [history]);
+
+  const finalWord = useMemo(() => {
+    if (status !== 'won' && status !== 'lost') return '';
+    if (targetWord) return targetWord.toUpperCase();
+    return history.find((h) => h.round === roundNumber)?.word.toUpperCase() ?? '';
+  }, [status, targetWord, history, roundNumber]);
 
   return (
     <div
@@ -657,6 +660,8 @@ export function App() {
                 &times;
               </button>
             </div>
+
+            {finalWord && <div className="final-word">{finalWord}</div>}
 
             <div style={{ textAlign: 'center', fontSize: '1.2rem', margin: '14px 0', whiteSpace: 'pre-line' }}>
               {guesses.map((g) => g.evaluation.map((c) => (c === 'correct' ? '🟩' : c === 'semi' ? '🟨' : '⬜')).join('')).join('\n')}
